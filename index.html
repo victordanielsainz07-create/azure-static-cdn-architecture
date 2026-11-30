@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https://*.blob.core.windows.net; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>StreamMetrics | Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-logo" data-media="logo.svg" alt="Logotipo de StreamMetrics">
+        <span class="brand-name">StreamMetrics</span>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#metricas">Métricas</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#seguridad">Seguridad</a>
+      </nav>
+      <p class="user">Sesión: <strong id="usuario">—</strong></p>
+    </header>
+
+    <aside class="sidebar" aria-label="Estado del sistema">
+      <h2>Estado</h2>
+      <ul class="status-list">
+        <li><span class="dot ok"></span>Origen privado</li>
+        <li><span class="dot ok"></span>Front Door HTTPS</li>
+        <li><span class="dot ok"></span>Assets vía SAS</li>
+      </ul>
+      <p class="small">Última actualización: <time id="actualizado">—</time></p>
+      <p class="small">Recursos multimedia: <span id="estado-media">cargando…</span></p>
+    </aside>
+
+    <main class="content">
+      <section id="metricas" aria-labelledby="t-metricas">
+        <h1 id="t-metricas">Panel de monitoreo en tiempo real</h1>
+        <div class="cards">
+          <article class="card"><h3>Usuarios activos</h3><p class="value" data-metric="usuarios">0</p></article>
+          <article class="card"><h3>Solicitudes / s</h3><p class="value" data-metric="rps">0</p></article>
+          <article class="card"><h3>Latencia p95</h3><p class="value" data-metric="latencia">0 ms</p></article>
+          <article class="card"><h3>Tasa de error</h3><p class="value" data-metric="errores">0 %</p></article>
+        </div>
+      </section>
+
+      <section id="arquitectura" class="panels" aria-label="Gráficas">
+        <figure class="panel">
+          <img data-media="trafico.svg" alt="Gráfica de tráfico de las últimas 24 horas">
+          <figcaption>Tráfico de las últimas 24 h</figcaption>
+        </figure>
+        <figure class="panel">
+          <img data-media="topologia.svg" alt="Topología: cliente, Azure Front Door y Azure Storage">
+          <figcaption>Topología de la arquitectura</figcaption>
+        </figure>
+      </section>
+
+      <section id="seguridad" class="xss" aria-labelledby="t-xss">
+        <h2 id="t-xss">Prueba de inyección segura (XSS)</h2>
+        <form class="xss-form" id="form-xss">
+          <label for="entrada">Nombre del cliente</label>
+          <input id="entrada" type="text" maxlength="120" placeholder="Escribe un nombre o código HTML">
+          <button type="submit">Mostrar</button>
+          <button type="button" id="btn-ataque">Simular ataque</button>
+        </form>
+        <p>Resultado renderizado con <code>.textContent</code>: <output id="salida">—</output></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>StreamMetrics · Arquitectura web estática en Azure (Blob Storage + Front Door)</p>
+      <p class="small">Práctica de laboratorio · Victor Daniel Sainz Preciado</p>
+    </footer>
+  </div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
