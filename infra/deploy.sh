@@ -1,6 +1,6 @@
 #!/bin/bash
 # Despliegue de la arquitectura web estática segura de StreamMetrics en Azure
-# Uso (Azure Cloud Shell, Bash):  source deploy.sh && crear && subir && frontdoor && pruebas
+# Uso (Azure Cloud Shell, Bash):  source deploy.sh && crear && subir && pruebas
 # CDN (Front Door Standard):      frontdoor   <- requiere suscripción de pago por uso; en Free Trial/Student
 #                                               Azure responde "Free Trial and Student account is forbidden
 #                                               for Azure Frontdoor resources".
